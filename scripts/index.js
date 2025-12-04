@@ -2,10 +2,11 @@ const count = document.getElementById('count');
 const head = document.getElementById('head');
 const giftbox = document.getElementById('merrywrap');
 const canvasC = document.getElementById('c');
+const audio = document.getElementById('myAudio'); // AMBIL ELEMEN AUDIO BARU
 
 const config = {
-  birthdate: 'Dec 10, 2025',
-  name: 'SAYANGKU'
+  birthdate: 'Dec 10, 2022',
+  name: 'SEMOGA BAHAGIA SELALU YAA I LOVEE YOUUU MOREE '
 };
 
 function hideEverything() {
@@ -48,7 +49,7 @@ x = setInterval(function() {
     hw = w / 2, // half-width
     hh = h / 2,
     opts = {
-      strings: ['HAPPY', 'BIRTHDAY!', config.name],
+      strings: ['HAPPY', 'BIRTHDAY SAYANGKUU!', config.name],
       charSize: 30,
       charSpacing: 35,
       lineHeight: 40,
@@ -483,19 +484,16 @@ x = setInterval(function() {
       }
       setTimeout(openBox, stepMinutes[step - 1]);
       step++;
-      //   setTimeout(anim, 1900);
     }
 
     function showfireworks() {
+      // MEMUTAR AUDIO SAAT KOTAK DIKLIK DAN KEMBANG API DIMULAI
+      audio.play().catch(e => console.log("Audio play blocked:", e)); 
+      
       canvasC.style.display = 'initial';
       setTimeout(anim, 1500);
     }
 
     init();
   }
-
-  // if (distance < 0) {
-  //     clearInterval(x);
-  //     console.log("happy birthday");
-  // }
 }, second);
